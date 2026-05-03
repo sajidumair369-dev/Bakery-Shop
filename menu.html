@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights Bakery - Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.9), rgba(210, 180, 140, 0.8));
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="font-poppins bg-amber-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bread-slice text-3xl text-amber-600"></i>
+                    <span class="font-playfair text-2xl font-bold text-amber-800">Sweet Delights</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-700 hover:text-amber-600 transition">Home</a>
+                    <a href="about.html" class="text-gray-700 hover:text-amber-600 transition">About Us</a>
+                    <a href="menu.html" class="text-amber-800 font-semibold hover:text-amber-600 transition">Menu</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-amber-600 transition">Contact</a>
+                    <button onclick="openCart()" class="relative text-amber-800 hover:text-amber-600 transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-amber-800" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+                <div class="px-4 py-2 space-y-2">
+                    <a href="index.html" class="block py-2 text-gray-700 hover:text-amber-600">Home</a>
+                    <a href="about.html" class="block py-2 text-gray-700 hover:text-amber-600">About Us</a>
+                    <a href="menu.html" class="block py-2 text-amber-800 font-semibold hover:text-amber-600">Menu</a>
+                    <a href="contact.html" class="block py-2 text-gray-700 hover:text-amber-600">Contact</a>
+                    <button onclick="openCart()" class="block py-2 text-amber-800 hover:text-amber-600 font-semibold">
+                        <i class="fas fa-shopping-cart mr-2"></i>Cart (<span id="mobile-cart-count">0</span>)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-[50vh] flex items-center justify-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1920&q=80" alt="Bakery Menu" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-amber-900/85 to-amber-800/75"></div>
+        </div>
+        <div class="text-center text-white px-4 z-10">
+            <h1 class="font-playfair text-5xl md:text-6xl font-bold mb-4">Our Menu</h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto">Discover our delicious selection of freshly baked goods</p>
+        </div>
+    </section>
+
+    <!-- Menu Categories -->
+    <section class="py-12 bg-white sticky top-16 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="px-6 py-2 bg-amber-600 text-white rounded-full font-semibold hover:bg-amber-700 transition">All</button>
+                <button class="px-6 py-2 bg-amber-100 text-amber-800 rounded-full font-semibold hover:bg-amber-200 transition">Cakes</button>
+                <button class="px-6 py-2 bg-amber-100 text-amber-800 rounded-full font-semibold hover:bg-amber-200 transition">Pastries</button>
+                <button class="px-6 py-2 bg-amber-100 text-amber-800 rounded-full font-semibold hover:bg-amber-200 transition">Breads</button>
+                <button class="px-6 py-2 bg-amber-100 text-amber-800 rounded-full font-semibold hover:bg-amber-200 transition">Cookies</button>
+                <button class="px-6 py-2 bg-amber-100 text-amber-800 rounded-full font-semibold hover:bg-amber-200 transition">Cupcakes</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cakes Section -->
+    <section class="py-16 bg-amber-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-playfair text-3xl font-bold text-amber-800 mb-8 text-center">Cakes</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Chocolate Cake" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Chocolate Dream Cake</h3>
+                        <p class="text-gray-600 mb-4">Rich chocolate layers with creamy chocolate frosting</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$25.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Chocolate Dream Cake')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=800&q=80" alt="Strawberry Cake" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Strawberry Delight</h3>
+                        <p class="text-gray-600 mb-4">Fresh strawberry layers with vanilla cream</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$28.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Strawberry Delight')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800&q=80" alt="Vanilla Cake" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Vanilla Paradise</h3>
+                        <p class="text-gray-600 mb-4">Classic vanilla sponge with buttercream frosting</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$22.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Vanilla Paradise')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pastries Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-playfair text-3xl font-bold text-amber-800 mb-8 text-center">Pastries</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-amber-50 rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808c?w=800&q=80" alt="Croissant" class="w-full h-full object-cover hover:scale-110 transition duration-300" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Butter Croissant</h3>
+                        <p class="text-gray-600 mb-4">Flaky, buttery layers of perfection</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$4.50</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Butter Croissant')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80" alt="Danish" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Fruit Danish</h3>
+                        <p class="text-gray-600 mb-4">Fresh seasonal fruits on flaky pastry</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$5.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Fruit Danish')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=800&q=80" alt="Muffin" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Blueberry Muffin</h3>
+                        <p class="text-gray-600 mb-4">Loaded with fresh blueberries</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$3.50</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Blueberry Muffin')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breads Section -->
+    <section class="py-16 bg-amber-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-playfair text-3xl font-bold text-amber-800 mb-8 text-center">Breads</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&q=80" alt="Sourdough" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Sourdough Bread</h3>
+                        <p class="text-gray-600 mb-4">Naturally fermented, crusty and delicious</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$6.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Sourdough Bread')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Baguette" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">French Baguette</h3>
+                        <p class="text-gray-600 mb-4">Classic French-style crispy baguette</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$4.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('French Baguette')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=800&q=80" alt="Whole Wheat Bread" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Whole Wheat Bread</h3>
+                        <p class="text-gray-600 mb-4">Healthy and nutritious daily bread</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$5.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Whole Wheat Bread')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cookies Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-playfair text-3xl font-bold text-amber-800 mb-8 text-center">Cookies</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-amber-50 rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&q=80" alt="Chocolate Chip Cookies" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Chocolate Chip</h3>
+                        <p class="text-gray-600 mb-4">Classic chocolate chip cookies</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$2.50</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Chocolate Chip')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=800&q=80" alt="Oatmeal Cookies" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Oatmeal Raisin</h3>
+                        <p class="text-gray-600 mb-4">Chewy oatmeal with sweet raisins</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$2.50</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Oatmeal Raisin')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1498117392473-545909d84d1f?w=800&q=80" alt="Sugar Cookies" class="w-full h-full object-cover hover:scale-110 transition duration-300" onerror="this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800&q=80'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Sugar Cookies</h3>
+                        <p class="text-gray-600 mb-4">Buttery, melt-in-your-mouth sugar cookies</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$2.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Sugar Cookies')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cupcakes Section -->
+    <section class="py-16 bg-amber-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-playfair text-3xl font-bold text-amber-800 mb-8 text-center">Cupcakes</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?w=800&q=80" alt="Red Velvet Cupcake" class="w-full h-full object-cover hover:scale-110 transition duration-300" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Velvet Cupcake</h3>
+                        <p class="text-gray-600 mb-4">Red velvet with cream cheese frosting</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$3.50</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Velvet Cupcake')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?w=800&q=80" alt="Mint Cupcake" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Mint Chocolate</h3>
+                        <p class="text-gray-600 mb-4">Fresh mint with chocolate ganache</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$3.50</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Mint Chocolate')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover transition duration-300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=800&q=80" alt="Lemon Cupcake" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold text-amber-800 mb-2">Lemon Zest</h3>
+                        <p class="text-gray-600 mb-4">Zesty lemon with tangy frosting</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-amber-600 font-bold text-xl">$3.00</span>
+                            <button class="bg-amber-600 text-white px-4 py-2 rounded-full hover:bg-amber-700 transition" onclick="addToCart('Lemon Zest')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-xl">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="font-playfair text-2xl font-bold text-amber-800">Your Cart</h2>
+                    <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="cart-items" class="flex-1 overflow-y-auto">
+                    <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+                </div>
+                <div class="border-t pt-4 mt-4">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="font-semibold text-amber-800">Total:</span>
+                        <span id="cart-total" class="font-bold text-amber-800 text-xl">$0.00</span>
+                    </div>
+                    <button onclick="placeOrder()" class="w-full bg-amber-600 text-white py-3 rounded-lg font-semibold hover:bg-amber-700 transition">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-amber-950 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-bread-slice text-2xl text-amber-400"></i>
+                    <span class="font-playfair text-xl font-bold">Sweet Delights Bakery</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-amber-400 hover:text-white transition"><i class="fab fa-facebook text-2xl"></i></a>
+                    <a href="#" class="text-amber-400 hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
+                    <a href="#" class="text-amber-400 hover:text-white transition"><i class="fab fa-twitter text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-amber-800 mt-6 pt-6 text-center text-amber-200">
+                <p>&copy; 2024 Sweet Delights Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        const prices = {
+            'Chocolate Dream Cake': 25.00,
+            'Strawberry Delight': 28.00,
+            'Vanilla Paradise': 22.00,
+            'Butter Croissant': 4.50,
+            'Fruit Danish': 5.00,
+            'Blueberry Muffin': 3.50,
+            'Sourdough Bread': 6.00,
+            'French Baguette': 4.00,
+            'Whole Wheat Bread': 5.00,
+            'Chocolate Chip': 2.50,
+            'Oatmeal Raisin': 2.50,
+            'Sugar Cookies': 2.00,
+            'Velvet Cupcake': 3.50,
+            'Mint Chocolate': 3.50,
+            'Lemon Zest': 3.00
+        };
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function addToCart(productName) {
+            const price = prices[productName];
+            const existingItem = cart.find(item => item.name === productName);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: productName, price: price, quantity: 1 });
+            }
+            
+            updateCartCounter();
+            alert(productName + ' added to cart!');
+        }
+
+        function updateCartCounter() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('mobile-cart-count').textContent = totalItems;
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            renderCartItems();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function renderCartItems() {
+            const cartItemsDiv = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<p class="text-gray-500 text-center py-8">Your cart is empty</p>';
+                document.getElementById('cart-total').textContent = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                    <div class="flex justify-between items-center py-3 border-b">
+                        <div>
+                            <h4 class="font-semibold text-amber-800">${item.name}</h4>
+                            <p class="text-gray-600 text-sm">$${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="font-bold text-amber-800">$${itemTotal.toFixed(2)}</span>
+                            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+            document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCounter();
+            renderCartItems();
+        }
+
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert('Order placed successfully! Total: $' + total.toFixed(2) + '\nThank you for your order!');
+            cart = [];
+            updateCartCounter();
+            closeCart();
+        }
+    </script>
+</body>
+</html>

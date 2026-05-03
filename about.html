@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights Bakery - About Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-poppins { font-family: 'Poppins', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(139, 69, 19, 0.9), rgba(210, 180, 140, 0.8));
+        }
+    </style>
+</head>
+<body class="font-poppins bg-amber-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-bread-slice text-3xl text-amber-600"></i>
+                    <span class="font-playfair text-2xl font-bold text-amber-800">Sweet Delights</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-amber-600 transition">Home</a>
+                    <a href="about.html" class="text-amber-800 font-semibold hover:text-amber-600 transition">About Us</a>
+                    <a href="menu.html" class="text-gray-700 hover:text-amber-600 transition">Menu</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-amber-600 transition">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-amber-800" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+                <div class="px-4 py-2 space-y-2">
+                    <a href="index.html" class="block py-2 text-gray-700 hover:text-amber-600">Home</a>
+                    <a href="about.html" class="block py-2 text-amber-800 font-semibold hover:text-amber-600">About Us</a>
+                    <a href="menu.html" class="block py-2 text-gray-700 hover:text-amber-600">Menu</a>
+                    <a href="contact.html" class="block py-2 text-gray-700 hover:text-amber-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-[50vh] flex items-center justify-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=1920&q=80" alt="Bakery" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-amber-900/85 to-amber-800/75"></div>
+        </div>
+        <div class="text-center text-white px-4 z-10">
+            <h1 class="font-playfair text-5xl md:text-6xl font-bold mb-4">About Us</h1>
+            <p class="text-xl md:text-2xl max-w-2xl mx-auto">Our story, our passion, our commitment to quality</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-playfair text-4xl font-bold text-amber-800 mb-6">Our Story</h2>
+                    <p class="text-gray-700 text-lg mb-4">Sweet Delights Bakery was born in 2010 from a small kitchen with a big dream. Our founder, Maria Garcia, inherited her grandmother's secret recipes and decided to share them with the world.</p>
+                    <p class="text-gray-700 text-lg mb-4">What started as a home-based business quickly grew into a beloved neighborhood bakery. Customers loved the authentic flavors and the personal touch in every creation.</p>
+                    <p class="text-gray-700 text-lg mb-4">Today, we continue to honor those traditional recipes while embracing modern baking techniques. Every item that leaves our kitchen carries the same love and dedication that Maria put into her first batch of cookies.</p>
+                    <p class="text-gray-700 text-lg">We believe that great baking is both an art and a science. Our team of passionate bakers combines creativity with precision to create treats that look beautiful and taste even better.</p>
+                </div>
+                <div class="rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808c?w=800&q=80" alt="Bakery Store" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="py-20 section-gradient">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl font-bold text-amber-800 mb-4">Our Values</h2>
+                <p class="text-gray-700 text-lg">The principles that guide everything we do</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-heart text-3xl text-amber-600"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-amber-800 mb-4">Made with Love</h3>
+                    <p class="text-gray-600">Every product is crafted with care and passion. We treat each order as if it were for our own family.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-leaf text-3xl text-amber-600"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-amber-800 mb-4">Quality Ingredients</h3>
+                    <p class="text-gray-600">We source only the finest ingredients - real butter, fresh eggs, premium chocolate, and organic flour.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 text-center shadow-lg">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-3xl text-amber-600"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-amber-800 mb-4">Customer First</h3>
+                    <p class="text-gray-600">Your satisfaction is our priority. We listen, we adapt, and we always strive to exceed expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet the Team Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl font-bold text-amber-800 mb-4">Meet Our Team</h2>
+                <p class="text-gray-700 text-lg">The talented people behind your favorite treats</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-amber-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-5xl text-amber-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-amber-800">Maria Garcia</h3>
+                    <p class="text-amber-600 font-semibold">Founder & Head Baker</p>
+                    <p class="text-gray-600 text-sm mt-2">The heart and soul of Sweet Delights</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-amber-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-5xl text-amber-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-amber-800">James Wilson</h3>
+                    <p class="text-amber-600 font-semibold">Master Pastry Chef</p>
+                    <p class="text-gray-600 text-sm mt-2">15 years of pastry expertise</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-amber-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-5xl text-amber-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-amber-800">Sophie Chen</h3>
+                    <p class="text-amber-600 font-semibold">Cake Designer</p>
+                    <p class="text-gray-600 text-sm mt-2">Creating edible masterpieces</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-32 h-32 bg-amber-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-user text-5xl text-amber-700"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-amber-800">David Brown</h3>
+                    <p class="text-amber-600 font-semibold">Bread Specialist</p>
+                    <p class="text-gray-600 text-sm mt-2">Artisan bread perfectionist</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones Section -->
+    <section class="py-20 bg-amber-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl font-bold text-white mb-4">Our Journey</h2>
+                <p class="text-amber-100 text-lg">Key milestones in our story</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="text-center text-white">
+                    <div class="text-5xl font-bold text-amber-300 mb-2">2010</div>
+                    <h3 class="font-playfair text-xl font-bold mb-2">The Beginning</h3>
+                    <p class="text-amber-100">Started from Maria's home kitchen</p>
+                </div>
+                <div class="text-center text-white">
+                    <div class="text-5xl font-bold text-amber-300 mb-2">2013</div>
+                    <h3 class="font-playfair text-xl font-bold mb-2">First Shop</h3>
+                    <p class="text-amber-100">Opened our first bakery location</p>
+                </div>
+                <div class="text-center text-white">
+                    <div class="text-5xl font-bold text-amber-300 mb-2">2018</div>
+                    <h3 class="font-playfair text-xl font-bold mb-2">Expansion</h3>
+                    <p class="text-amber-100">Added second location and team</p>
+                </div>
+                <div class="text-center text-white">
+                    <div class="text-5xl font-bold text-amber-300 mb-2">2024</div>
+                    <h3 class="font-playfair text-xl font-bold mb-2">Community Favorite</h3>
+                    <p class="text-amber-100">10,000+ happy customers served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amber-950 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <i class="fas fa-bread-slice text-2xl text-amber-400"></i>
+                    <span class="font-playfair text-xl font-bold">Sweet Delights Bakery</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-amber-400 hover:text-white transition"><i class="fab fa-facebook text-2xl"></i></a>
+                    <a href="#" class="text-amber-400 hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
+                    <a href="#" class="text-amber-400 hover:text-white transition"><i class="fab fa-twitter text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-amber-800 mt-6 pt-6 text-center text-amber-200">
+                <p>&copy; 2024 Sweet Delights Bakery. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
